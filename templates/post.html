@@ -10,18 +10,18 @@
 
 </head>
 <body>
-    <h1>{{ title}} DT-AI says:</h1>
-  
-    <div>
-        <code>
-        {{ response }}
-        </code>
-    </div>
     
-    <form action="/prompt">
-        <input type="text" name="prompt" id="prompt" placeholder="Question: " />
+  
+     <form action="/prompt">
+        <input type="text" name="prompt" id="prompt" placeholder="Ask me anything..." />
         <button type="submit">Submit</button>
     </form>
-    <h4>(C)June 2026 - david tedja v.1</h4>
+
+    <h1>{{ title}} My Answer:</h1>
+  
+    {{ response }}
+    
+   
+    <h4>(C)June 2026 - powered by Gemini 3.5-flash-lite - david tedja v.1</h4>
 </body>
 </html>

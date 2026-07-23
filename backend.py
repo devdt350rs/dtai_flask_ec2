@@ -18,14 +18,18 @@ def get_gemini_response(prompt):
     client = genai.Client(api_key=gemini_api_key)
     
     # Enable/Disable emojis and minimalist text
-    #system_prompt = load_system_prompt()
-    #prompt = f"{system_prompt}\n\n{prompt}"
+    system_prompt = load_system_prompt()
+    prompt = f"{system_prompt}\n\n{prompt}"
 
     response = client.models.generate_content(
-        model="gemini-3.5-flash",
+        model="gemini-3.5-flash-lite",
         contents = prompt
     )
-    return json.dumps(response.text)
+
+    new_response_str = response.text
+    new_response_str = new_response_str.replace("\n", "<br>")  # Replace newlines with <br> for HTML rendering
+    
+    return new_response_str #json.dumps(response.text)
 
 
 
